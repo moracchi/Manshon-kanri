@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>理事会・理事会長 完全ガイド - 学習とクイズ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        
+        /* ヘッダー */
+        .main-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .main-header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        
+        .main-header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+        
+        /* ナビゲーションタブ */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-tab {
+            background-color: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1em;
+            font-weight: bold;
+        }
+        
+        .nav-tab:hover {
+            background-color: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+        
+        .nav-tab.active {
+            background-color: white;
+            color: #667eea;
+        }
+        
+        /* コンテナ */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        /* セクション表示切り替え */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 学習セクションのスタイル */
+        .learning-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .learning-section h2 {
+            color: #667eea;
+            border-left: 5px solid #667eea;
+            padding-left: 15px;
+            margin: 40px 0 20px 0;
+            font-size: 1.8em;
+        }
+        
+        .learning-section h2:first-of-type {
+            margin-top: 0;
+        }
+        
+        .learning-section h3 {
+            color: #764ba2;
+            margin: 30px 0 15px 0;
+            font-size: 1.4em;
+        }
+        
+        .learning-section h4 {
+            color: #555;
+            margin: 20px 0 10px 0;
+            font-size: 1.2em;
+        }
+        
+        .toc {
+            background-color: #f8f9fa;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        
+        .toc h2 {
+            margin-top: 0;
+            border: none;
+            padding: 0;
+            font-size: 1.5em;
+        }
+        
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .toc li {
+            margin: 10px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .toc li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+        }
+        
+        .toc a {
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .toc a:hover {
+            color: #667eea;
+        }
+        
+        .learning-section p {
+            margin: 15px 0;
+            text-align: justify;
+        }
+        
+        .learning-section ul, .learning-section ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .learning-section li {
+            margin: 8px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background-color: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .highlight-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .info-box {
+            background-color: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .warning-box {
+            background-color: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .success-box {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .conclusion {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 40px 0;
+        }
+        
+        strong {
+            color: #667eea;
+        }
+        
+        /* クイズセクションのスタイル */
+        .quiz-intro {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .quiz-intro h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+        
+        .quiz-intro p {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .start-quiz-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .start-quiz-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        .quiz-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .quiz-container.active {
+            display: block;
+        }
+        
+        .quiz-progress {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .progress-text {
+            font-size: 1.1em;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .progress-bar-container {
+            flex: 1;
+            margin: 0 20px;
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            min-width: 200px;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .section-header h3 {
+            font-size: 1.6em;
+            margin: 0;
+        }
+        
+        .question {
+            background-color: #fff;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: all 0.3s;
+        }
+        
+        .question:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .question-number {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .question-text {
+            font-size: 1.15em;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .options {
+            margin-left: 0;
+            list-style: none;
+        }
+        
+        .option {
+            background-color: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option:hover {
+            background-color: #e9ecef;
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+        
+        .option.selected {
+            background-color: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .option.correct {
+            background-color: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+        
+        .option.incorrect {
+            background-color: #dc3545;
+            color: white;
+            border-color: #dc3545;
+        }
+        
+        .check-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+        
+        .check-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .check-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .explanation {
+            background-color: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .explanation.show {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+        
+        .explanation.wrong {
+            background-color: #f8d7da;
+            border-left-color: #dc3545;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .explanation-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .score-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 40px;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .score-container.show {
+            display: block;
+            animation: slideDown 0.5s ease-out;
+        }
+        
+        .score-container h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        
+        .score-number {
+            font-size: 3.5em;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .score-message {
+            font-size: 1.2em;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .reset-button, .review-button {
+            background-color: white;
+            color: #667eea;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .reset-button:hover, .review-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255,255,255,0.3);
+        }
+        
+        /* フッター */
+        .footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+        
+        .footer p {
+            margin: 10px 0;
+        }
+        
+        /* スクロールトップボタン */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            z-index: 999;
+        }
+        
+        .scroll-top.show {
+            display: flex;
+        }
+        
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+        
+        /* レスポンシブデザイン */
+        @media (max-width: 768px) {
+            .main-header h1 {
+                font-size: 1.6em;
+            }
+            
+            .main-header .subtitle {
+                font-size: 0.9em;
+            }
+            
+            .nav-tab {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+            
+            .container {
+                padding: 20px 10px;
+            }
+            
+            .learning-section, .quiz-intro, .quiz-container {
+                padding: 20px;
+            }
+            
+            .learning-section h2 {
+                font-size: 1.4em;
+            }
+            
+            .learning-section h3 {
+                font-size: 1.2em;
+            }
+            
+            table {
+                font-size: 0.9em;
+            }
+            
+            .question {
+                padding: 20px;
+            }
+            
+            .progress-bar-container {
+                width: 100%;
+                margin: 10px 0;
+            }
+            
+            .quiz-progress {
+                flex-direction: column;
+            }
+            
+            .score-number {
+                font-size: 2.5em;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .scroll-top {
+                width: 45px;
+                height: 45px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- メインヘッダー -->
+    <header class="main-header">
+        <h1>📚 理事会・理事会長 完全ガイド</h1>
+        <p class="subtitle">マンション管理の基礎知識から実践まで - 学習とクイズで理解を深めましょう</p>
+        <nav class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('learning')">📖 学習モード</button>
+            <button class="nav-tab" onclick="showSection('quiz')">✏️ クイズモード</button>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- 学習セクション -->
+        <div id="learning" class="content-section active">
+            <div class="learning-section">
+                <div class="highlight-box">
+                    <p>マンション管理において理事会長の役割は、単なる形式的な地位ではなく、管理組合の代表として、居住者全体の利益を守り、建物の安全と快適性を維持する責任を担う重要な職務です。</p>
+                </div>
+
+                <nav class="toc">
+                    <h2>📋 目次</h2>
+                    <ul>
+                        <li><a href="#section1">1. マンション管理組合の基本構造</a></li>
+                        <li><a href="#section2">2. 理事会の役割と業務範囲</a></li>
+                        <li><a href="#section3">3. 理事会の組織と役職</a></li>
+                        <li><a href="#section4">4. 理事会長の具体的な権限と責任</a></li>
+                        <li><a href="#section5">5. 理事会長の法的責任とリスク管理</a></li>
+                        <li><a href="#section6">6. トラブルと対処法</a></li>
+                        <li><a href="#section7">7. 理事会長の心得</a></li>
+                        <li><a href="#section8">8. まとめ</a></li>
+                    </ul>
+                </nav>
+
+                <section id="section1">
+                    <h2>1. マンション管理組合の基本構造</h2>
+                    
+                    <h3>管理組合と区分所有法</h3>
+                    <p>マンションの居住者は、区分所有法に基づいて当然に「管理組合」に加入することが義務づけられています。区分所有建物は、以下から構成されています：</p>
+                    <ul>
+                        <li>各戸の「専有部分」</li>
+                        <li>共用廊下やエレベータなどの「共用部分」</li>
+                        <li>敷地</li>
+                    </ul>
+                    <p>管理組合は区分所有者全体で構成される団体であり、最高意思決定機関は「集会（総会）」です。</p>
+
+                    <h3>理事会と理事会長の法的基盤</h3>
+                    <p>区分所有法では「理事会」という言葉は直接使用されず、「管理者」という概念が定められています。実際のマンション運営では、標準管理規約に基づいて「理事長」「副理事長」「理事」などの役職が設置され、これらが「理事会」を構成します。</p>
+                    
+                    <div class="info-box">
+                        <strong>重要：</strong>理事会長（理事長）は、区分所有法第25条に定める「管理者」として扱われ、管理組合の代表者としての権限と責任を持ちます。
+                    </div>
+
+                    <p>理事長は、総会で決議された事項を執行し、共用部分の保存、規約で定めた行為を実施する義務を負うほか、理事会を招集して議長を務め、組合員全体の意見を集約して重要事項を決定する役割を果たします。</p>
+                </section>
+
+                <section id="section2">
+                    <h2>2. 理事会の役割と業務範囲</h2>
+                    
+                    <h3>理事会の主要職務</h3>
+                    <p>理事会は、管理組合の日常的な運営機関として、以下の業務を行います：</p>
+                    <ul>
+                        <li><strong>総会決定事項の執行：</strong>年1回の通常総会で決議された事業計画や予算を実行すること</li>
+                        <li><strong>会計・財務管理：</strong>管理費および修繕積立金の納入状況確認、収支予算・決算報告</li>
+                        <li><strong>管理会社業務の監督：</strong>日常清掃、設備点検など、管理会社に委託された業務が適切に実行されているか確認すること</li>
+                        <li><strong>建物点検・修繕判断：</strong>外壁や屋上などの劣化を定期的に確認し、修繕の必要性を判断する</li>
+                        <li><strong>住民トラブル対応：</strong>生活騒音、ゴミ出しマナーなどのクレーム対応と紛争解決</li>
+                        <li><strong>総会準備：</strong>議題整理、議案書作成、資料配布など</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <p>理事会は「安全・快適・資産価値の維持」という三つの柱を支える役割を担います。修繕積立金の管理や大規模修繕工事の判断は、建物寿命を左右する極めて重要な事項です。</p>
+                    </div>
+
+                    <h3>理事会の権限と限界</h3>
+                    <p>理事会の権限は、あくまで総会の決議に基づいた範囲内に限定されます。重要な決定事項は理事会では決議できず、総会での承認が必須です：</p>
+                    <ul>
+                        <li>大規模修繕工事の実施</li>
+                        <li>規約改正</li>
+                        <li>修繕積立金の値上げ</li>
+                    </ul>
+
+                    <p>ただし、一部の事項については理事会が理事長に委任することがあります：</p>
+                    <ul>
+                        <li>管理費滞納者への法的措置</li>
+                        <li>共同生活の秩序を乱す行為への勧告・指示・警告</li>
+                        <li>専有部分修繕工事の承認</li>
+                        <li>緊急を要する共用部分の保存行為（水漏れ修理など）</li>
+                    </ul>
+                </section>
+
+                <section id="section3">
+                    <h2>3. 理事会の組織と役職</h2>
+                    
+                    <h3>理事会の構成</h3>
+                    <p>理事会は通常、以下の役職で構成されます：</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>役職</th>
+                                <th>主な役割</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>理事長</td>
+                                <td>管理組合の代表、契約締結、重要書類・公印保管、理事会・総会の招集と議長</td>
+                            </tr>
+                            <tr>
+                                <td>副理事長</td>
+                                <td>理事長の補佐、理事長不在時の代理</td>
+                            </tr>
+                            <tr>
+                                <td>会計担当理事</td>
+                                <td>収支管理、会計報告</td>
+                            </tr>
+                            <tr>
+                                <td>その他理事</td>
+                                <td>各業務の担当（防災、修繕、企画など）</td>
+                            </tr>
+                            <tr>
+                                <td>監事</td>
+                                <td>理事会の監査役、業務と財産状況のチェック</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p>これらの役職は、理事の中から互選によって選出されます。監事は理事会のメンバーではありませんが、理事会に出席して意見を述べることはできます。</p>
+
+                    <h3>理事会の運営ルール</h3>
+                    
+                    <div class="warning-box">
+                        <p><strong>重要原則：</strong>理事会は合議制を原則とし、理事長に単独の決定権はありません。理事会で決議された事項に対して、理事長は自分の個人的意思に反したとしても、決議事項として実行する義務があります。</p>
+                    </div>
+
+                    <p>理事会は月1回程度の頻度で開催されるのが一般的です。理事会の招集は、原則として理事長が行います。理事会の議事録は、理事会に出席した理事の過半数以上による署名押印が必要であり、これらはマンション管理情報として保管・公開されます。</p>
+                </section>
+
+                <section id="section4">
+                    <h2>4. 理事会長の具体的な権限と責任</h2>
+                    
+                    <h3>理事会長が持つ主要な権限</h3>
+                    <p>理事会長は、以下のような権限を有しますが、これらはすべて理事会の承認または総会の決議に基づくものです：</p>
+                    <ul>
+                        <li><strong>法的措置の実施：</strong>管理費等の滞納に対する訴訟、内容証明郵便による警告</li>
+                        <li><strong>秩序維持：</strong>共同生活の秩序を乱す行為への勧告・指示・警告</li>
+                        <li><strong>専有部分に関する判断：</strong>住戸のリフォーム工事許可の判断</li>
+                        <li><strong>共用部分の保存行為：</strong>緊急時の修繕判断と実施</li>
+                        <li><strong>契約締結：</strong>理事会決議に基づいた管理会社や工事業者との契約</li>
+                        <li><strong>公印管理：</strong>管理組合印鑑の保管と使用</li>
+                    </ul>
+
+                    <h3>理事会長が果たしてはいけない行為</h3>
+                    
+                    <div class="warning-box">
+                        <p><strong>違法または不正となる行為：</strong></p>
+                        <ul>
+                            <li>独断的な決定：理事会の決議を経ずに個人的判断で重要事項を決定する</li>
+                            <li>権限逸脱：総会や理事会の決議を超えた裁量で行動する</li>
+                            <li>不当な優遇措置：特定の業者に対する不当な便宜供与や癒着</li>
+                            <li>情報隠蔽：大規模な問題や修繕の必要性を住民に報告しない</li>
+                            <li>不適切な財務管理：修繕積立金の無駄遣いや不正流用</li>
+                        </ul>
+                    </div>
+
+                    <p>理事会長であっても個人的な利益のために権限を使用することはできず、あくまで管理組合全体の利益を最優先にしなければなりません。</p>
+                </section>
+
+                <section id="section5">
+                    <h2>5. 理事会長の法的責任とリスク管理</h2>
+                    
+                    <h3>理事会長が負う三つの義務</h3>
+                    <p>マンション管理組合の理事は、民法の「委任」の規定が準用され、以下の義務を負います：</p>
+                    <ul>
+                        <li><strong>善管注意義務：</strong>善良な管理者として注意深く職務を行う義務</li>
+                        <li><strong>忠実義務：</strong>管理組合の利益を最優先に考えて行動する義務</li>
+                        <li><strong>法令遵守義務：</strong>区分所有法、管理規約、使用細則等の法令を守って業務を行う義務</li>
+                    </ul>
+
+                    <div class="info-box">
+                        <p>これらの義務に「故意または重大な過失」で違反した場合、個人責任を問われる可能性があります。しかし、普通に注意深く職務を行っていれば、個人責任を問われることはほとんどありません。</p>
+                    </div>
+
+                    <h3>具体的な責任が発生する場合と発生しない場合</h3>
+                    
+                    <h4>責任が生じる場合：</h4>
+                    <ul>
+                        <li>正当な理由なく理事会への参加を繰り返し欠席</li>
+                        <li>明らかに違法と知りながら不正な契約に賛成</li>
+                        <li>故意に重要情報を隠蔽する</li>
+                        <li>明らかな不正を見逃す</li>
+                    </ul>
+
+                    <h4>責任が生じない場合：</h4>
+                    <ul>
+                        <li>やむを得ない事情での欠席（事前連絡済み）</li>
+                        <li>専門家の意見を踏まえた合理的な判断に基づく賛成</li>
+                        <li>適切な報告・共有を実施</li>
+                        <li>定期的なチェックを実施</li>
+                    </ul>
+
+                    <h3>保険による責任対策</h3>
+                    <p>多くのマンション管理組合では、施設賠償責任補償特約を含むマンション総合保険に加入しており、これは共用部分の管理不備が原因で生じた賠償責任を補償します。また、個人賠償責任保険により、住民間のトラブルに対応することができます。</p>
+                </section>
+
+                <section id="section6">
+                    <h2>6. トラブルと対処法</h2>
+                    
+                    <h3>よくあるトラブル</h3>
+                    <p>マンション理事会では、大きく「理事間トラブル」と「住民からのクレーム」の2種類が発生します。</p>
+
+                    <h4>理事間トラブル：</h4>
+                    <ul>
+                        <li>理事のなり手がいない</li>
+                        <li>理事が仕事をしない</li>
+                        <li>理事同士の仲が悪く、意見対立が激化</li>
+                    </ul>
+
+                    <h4>住民からのクレーム：</h4>
+                    <ul>
+                        <li>生活騒音、ゴミ出しマナーなど生活環境への不満</li>
+                        <li>修繕費が高すぎるなどの理不尽な要求</li>
+                    </ul>
+
+                    <h3>トラブル対応の基本ステップ</h3>
+                    <p>住民からクレームを受けた際の対応は、以下のステップを踏むことが重要です：</p>
+                    
+                    <div class="success-box">
+                        <ol>
+                            <li><strong>冷静に話を聞く：</strong>頭ごなしに否定せず、相手の全ての話を遮らずに聞く</li>
+                            <li><strong>事実を記録する：</strong>いつ、どこで、誰が、何をしたのかを具体的に記録</li>
+                            <li><strong>管理規約を確認する：</strong>その行為が管理規約・使用細則のどのルール違反に該当するか確認</li>
+                            <li><strong>理事会で協議する：</strong>個人判断ではなく、理事会で対応方針を検討</li>
+                            <li><strong>中立的姿勢を保つ：</strong>どちらかの味方をするのではなく、マンション全体の利益を優先</li>
+                        </ol>
+                    </div>
+
+                    <h3>名誉棄損や法的トラブルの回避</h3>
+                    
+                    <div class="warning-box">
+                        <p><strong>注意：</strong>理事会長が特に注意すべき点は、個人や特定の住民を名指しで非難する情報を公開しないことです。理事間の対立や懲罰決定に関する情報を掲示板やビラで配布すると、名誉棄損に問われるリスクがあります。</p>
+                    </div>
+
+                    <p>不正やトラブルを公開する際は、個人情報を特定できないように配慮し、あくまで事実に基づいた客観的な報告に留める必要があります。</p>
+                </section>
+
+                <section id="section7">
+                    <h2>7. 理事会長の心得：実践的なガイドライン</h2>
+                    
+                    <h3>1. 情報公開と透明性の確保</h3>
+                    <p>理事会長として最優先すべきは、管理組合の信頼性を高めるための情報公開と透明性確保です：</p>
+                    <ul>
+                        <li><strong>議事録や会計情報の積極公開：</strong>総会議事録のみならず、可能な限り理事会議事録も開示</li>
+                        <li><strong>デジタル化による効率化：</strong>GoogleドライブやDropboxなどのクラウドサービスを活用して情報アクセスを容易に</li>
+                        <li><strong>定期的な広報：</strong>管理状況や重要な決定事項を住民向けニュースレターで定期発信</li>
+                        <li><strong>質問窓口の設置：</strong>住民からの疑問や提案を受け付ける体制の構築</li>
+                    </ul>
+
+                    <h3>2. コミュニケーション能力の発揮</h3>
+                    <p>理事会長に求められるコミュニケーション能力の要素：</p>
+                    <ul>
+                        <li><strong>挨拶と共感：</strong>住民に気持ちよく挨拶し、相手の意見に耳を傾ける姿勢</li>
+                        <li><strong>聞き役重視：</strong>相手の話を最後まで聞き、その後で理事会への相談を約束</li>
+                        <li><strong>住民の顔と部屋番号を覚える：</strong>名前と住戸を一致させることで信頼感を醸成</li>
+                        <li><strong>役員との関係構築：</strong>月1回の理事会だけでなく、日常的な情報交換で連携を強化</li>
+                    </ul>
+
+                    <h3>3. パワーハラスメントと私人間紛争への対処</h3>
+                    <p>理事会長として心がけるべき点：</p>
+                    <ul>
+                        <li>指示命令ではなく、お願いという形での協力要請</li>
+                        <li>特定個人を攻撃する声明や広報は避ける</li>
+                        <li>感情的に対立する場合は、第三者のマンション管理士などに相談</li>
+                        <li>住民の多様な価値観を尊重し、全員を満足させられないことを理解</li>
+                    </ul>
+
+                    <h3>4. 長期修繕計画と修繕積立金の管理</h3>
+                    <p>理事会長として特に重要な職務の一つが、長期修繕計画の策定と修繕積立金の適切な管理です：</p>
+                    <ul>
+                        <li><strong>30年先までの修繕工事を計画：</strong>外壁塗装、屋根防水、設備交換など大規模修繕の周期と費用を見通す</li>
+                        <li><strong>修繕積立金の妥当性確認：</strong>国土交通省のガイドラインに基づき、均等積立方式が望ましい</li>
+                        <li><strong>計画の定期的な見直し：</strong>経済情勢の変化や建物の劣化状況に応じて、5〜10年ごとに見直す</li>
+                        <li><strong>住民への丁寧な説明：</strong>なぜ修繕が必要か、費用がいくら必要か、根拠を示して説明</li>
+                    </ul>
+
+                    <div class="warning-box">
+                        <p>修繕積立金が不足すると、大規模修繕時に追加徴収や借入が必要になり、住民負担が急増します。理事会長は常に中長期の資金計画に注意を払う必要があります。</p>
+                    </div>
+
+                    <h3>5. 自分と家族の心身の健康保護</h3>
+                    <p>理事会長の職務は責任が重く、住民からのクレームやトラブル対応で大きなストレスが生じます。対策として：</p>
+                    <ul>
+                        <li><strong>問題を一人で抱え込まない：</strong>必ず理事会全体で相談し、分散処理する</li>
+                        <li><strong>外部専門家の活用：</strong>マンション管理士、弁護士、精神保健福祉士など専門家のサポートを積極的に利用</li>
+                        <li><strong>心理的安全性の確保：</strong>理事会内で「言いやすい雰囲気」を作る</li>
+                        <li><strong>退任や代理人制度の活用：</strong>心身の故障がある場合は、無理をせず交代を申し出る</li>
+                    </ul>
+                </section>
+
+                <section id="section8">
+                    <div class="conclusion">
+                        <h2>8. まとめ</h2>
+                        
+                        <p>マンションの理事会長という役職は、建物と居住者の資産を守り、快適な共同生活を実現するための中心的な役割を担うものです。この職務を果たすためには、区分所有法や標準管理規約に基づく法的知識、建物管理に関する専門知識、そして何より住民全体の利益を最優先する誠実な姿勢が求められます。</p>
+
+                        <h3>理事会長に求められる5つのポイント</h3>
+                        <ul>
+                            <li><strong>透明性と情報公開を徹底し、住民の信頼を獲得する</strong></li>
+                            <li><strong>合議制の原則を守り、理事会全体で意思決定を行う</strong></li>
+                            <li><strong>長期的視点で建物の安全と資産価値を守る</strong></li>
+                            <li><strong>トラブル対応では冷静さと中立性を失わない</strong></li>
+                            <li><strong>自分の心身の健康と家族の安全を守りながら職務を遂行する</strong></li>
+                        </ul>
+
+                        <div class="info-box">
+                            <p><strong>新任の理事会長へのアドバイス：</strong><br>
+                            「自分一人で解決できないことは多い」と認識し、理事間の連携、管理会社への確認、外部専門家への相談を遠慮なく活用することをお勧めします。適切な理事会運営が、マンション全体の安定と発展につながります。責任感を持ちながらも過度なストレスを避けて職務に当たることが、長期的には最も好ましい管理体制をもたらします。</p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="highlight-box" style="text-align: center; margin-top: 40px;">
+                    <p style="font-size: 1.2em;"><strong>📝 学習内容を理解できましたか？</strong></p>
+                    <p>クイズモードで理解度をチェックしましょう！</p>
+                    <button class="start-quiz-btn" onclick="showSection('quiz')" style="margin-top: 15px;">クイズに挑戦する →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- クイズセクション -->
+        <div id="quiz" class="content-section">
+            <div class="quiz-intro" id="quizIntro">
+                <h2>🎯 理解度チェッククイズ</h2>
+                <p>学習した内容をクイズで確認しましょう！<br>全20問の選択式問題で、理事会長としての知識を試します。</p>
+                <div class="info-box" style="text-align: left; margin: 20px 0;">
+                    <strong>📌 クイズの特徴：</strong>
+                    <ul style="margin-top: 10px;">
+                        <li>第1部：基礎知識（10問）</li>
+                        <li>第2部：権限と責任（5問）</li>
+                        <li>第3部：実践的判断（5問）</li>
+                    </ul>
+                    <p style="margin-top: 10px;">各問題の選択肢をクリックして選択し、「答えを確認」ボタンを押してください。正誤判定と解説が表示されます。</p>
+                </div>
+                <button class="start-quiz-btn" onclick="startQuiz()">クイズを開始する 🚀</button>
+            </div>
+
+            <div class="quiz-container" id="quizContainer">
+                <div class="quiz-progress">
+                    <span class="progress-text">進捗状況: <span id="progressText">0/20</span></span>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <span class="progress-text">正解数: <span id="correctText">0</span></span>
+                </div>
+
+                <!-- 第1部：基礎知識 -->
+                <div class="section-header">
+                    <h3>📚 第1部：基礎知識（10問）</h3>
+                </div>
+
+                <!-- 問題1 -->
+                <div class="question" data-answer="2">
+                    <div class="question-number">問題 1/20</div>
+                    <div class="question-text">マンションの管理組合において、最高意思決定機関は何ですか？</div>
+                    <ul class="options">
+                        <li class="option" data-value="1">理事会</li>
+                        <li class="option" data-value="2">集会（総会）</li>
+                        <li class="option" data-value="3">理事長</li>
+                        <li class="option" data-value="4">監事</li>
+                    </ul>
+                    <button class="check-button">答えを確認</button>
+                    <div class="explanation">
+                        <div class="explanation-title"></div>
+                        <div class="explanation-text"></div>
+                    </div>
+                </div>
+
+                <!-- 問題2 -->
+                <div class="question" data-answer="3">
+                    <div class="question-number">問題 2/20</div>
+                    <div class="question-text">区分所有法第25条において、理事長はどのように扱われますか？</div>
+                    <ul class="options">
+                        <li class="option" data-value="1">組合員</li>
+                        <li class="option" data-value="2">監督者</li>
+                        <li class="option" data-value="3">管理者</li>
+                        <li class="option" data-value="4">執行役員</li>
+                    </ul>
+                    <button class="check-button">答えを確認</button>
+                    <div class="explanation">
+                        <div class="explanation-title"></div>
+                        <div class="explanation-text"></div>
+                    </div>
+                </div>
+
+                <!-- 問題3 -->
+                <div class="question" data-answer="2">
+                    <div class="question-number">問題 3/20</div>
+                    <div class="question-text">理事会が支える「三つの柱」に含まれないものはどれですか？</div>
+                    <ul class="options">
+                        <li class="option" data-value="1">安全</li>
+                        <li class="option" data-value="2">利益追求</li>
+                        <li class="option" data-value="3">快適</li>
+                        <li class="option" data-value="4">資産価値の維持</li>
+                    </ul>
+                    <button class="check-button">答えを確認</button>
+                    <div class="explanation">
+                        <div class="explanation-title"></div>
+                        <div class="explanation-text"></div>
+                    </div>
+                </div>
+
+                <!-- 問題4 -->
+                <div class="question" data-answer="1">
+                    <div class="question-number">問題 4/20</div>
+                    <div class="question-text">理事会の運営において、最も重要な原則は何ですか？</div>
+                    <ul class="options">
+                        <li class="option" data-value="1">合議制</li>
+                        <li class="option" data-value="2">理事長の専決</li>
+                        <li class="option" data-value="3">多数決</li>
+                        <li class="option" data-value="4">全会一致</li>
+                    </ul>
+                    <button class="check-button">答えを確認</button>
+                    <div class="explanation">
+                        <div class="explanation-title"></div>
+                        <div class="explanation-text"></div>
+                    </div>
+                </div>
+
+                <!-- 問題5 -->
+                <div class="question" data-answer="4">
+                    <div class="question-number">問題 5/20</div>
+                    <div class="question-text">監事の役割として正しいものはどれですか？</div>
+                    <ul class="options">
+                        <li class="option" data-value="1">理事会の議長を務める</li>
+                        <li class="option" data-value="2">総会の議案を作成する</li>
+                        <li class="option" data-value="3">管理費の徴収を行う</li>
+                        <li class="option" data-value="4">理事会の業務と財産状況をチェックする</li>
+                    </ul>
+                    <button class="check-button">答えを確認</button>
+                    <div class="explanation">
+                        <div class="explanation-title"></div>
+                        <div class="explanation-text"></div>
+                    </div>
+                </div>
+
+                <!-- 問題6 -->
+                <div class="question" data-answer="2">
+                    <div class="question-number">問題 6/20</div>
+                    <div class="question-text">理事会の開催頻度として一般的なものはどれですか？</div>
+                    <ul class="options">
+                        <li class="option" data-value="1">週1回程度</li>
+                        <li class="option" data-value="2">月1回程度</li>
+                        <li class="option" data-value="3">年4回程度</li>
+                        <li class="option" data-value="4">年1回程度</li>
+                    </ul>
+                    <button class="check-button">答えを確認</button>
+                    <div class="explanation">
+                        <div class="explanation-title"></div>
+                        <div class="explanation-text"></div>
+                    </div>
+                </div>
+
+                <!-- 問題7 -->
+                <div class="question" data-answer="3">
+                    <div class="question-number">問題 7/20</div>
+                    <div class="question-text">理事が負う義務に含まれないものはどれですか？</div>
+                    <ul class="options">
+                        <li class="option" data-value="1">善管注意義務</li>
+                        <li class="option" data-value="2">忠実義務</li>
+                        <li class="option" data-value="3">利益配当義務</li>
+                        <li class="option" data-value="4">法令遵守義務</li>
+                    </ul>
+                    <button class="check-button">答えを確認</button>
+                    <div class="explanation">
+                        <div class="explanation-title"></div>
+                        <div class="explanation-text"></div>
+                    </div>
+                </div>
+
+                <!-- 問題8 -->
+                <div class="question" data-answer="1">
+                    <div class="question-number">問題 8/20</div>
+                    <div class="question-text">理事長が保管・管理する重要なものは何ですか？</div>
+                    <ul class="options">
+                        <li class="option" data-value="1">管理組合の公印（印鑑）</li>
+                        <li class="option" data-value="2">各住戸の鍵</li>
+                        <li class="option" data-value="3">住民の個人情報</li>
+                        <li class="option" data-value="4">管理会社の契約書原本</li>
+                    </ul>
+                    <button class="check-button">答えを確認</button>
+                    <div class="explanation">
+                        <div class="explanation-title"></div>
+                        <div class="explanation-text"></div>
+                    </div>
+                </div>
+
+                <!-- 問題9 -->
+                <div class="question" data-answer="2">
+                    <div class="question-number">問題 9/20</div>
+                    <div class="question-text">長期修繕計画は通常、何年先まで見通す必要がありますか？</div>
+                    <ul class="options">
+                        <li class="option" data-value="1">10年</li>
+                        <li class="option" data-value="2">30年</li>
+                        <li class="option" data-value="3">50年</li>
+                        <li class="option" data-value="4">100年</li>
+                    </ul>
+                    <button class="check-button">答えを確認</button>
+                    <div class="explanation">
+                        <div class="explanation-title"></div>
+                        <div class="explanation-text"></div>
+                    </div>
+                </div>
+
+                <!-- 問題10 -->
+                <div class="question" data-answer="4">
+                    <div class="question-number">問題 10/20</div>
+                    <div class="question-text">理事会議事録に必要なものは何ですか？</div>
+                    <ul class="options">
+                        <li class="option" data-value="1">全理事の署名押印</li>
+                        <li class="option" data-value="2">監事の承認印</li>
+                        <li class="option" data-value="3">管理会社の確認印</li>
+                        <li class="option" data-value="4">出席した理事の過半数以上の署名押印</li>
+                    </ul>
+                    <button class="check-button">答えを確認</button>
+                    <div class="explanation">
+                        <div class="explanation-title"></div>
+                        <div class="explanation-text"></div>
+                    </div>
+                </div>
+
+                <!-- 第2部：権限と責任 -->
+                <div class="section-header" style="margin-top: 50px;">
+                    <h3>⚖️ 第2部：権限と責任（5問）</h3>
+                </div>
+
+                <!-- 問題11 -->
+                <div class="question" data-answer="3">
+                    <div class="question-number">問題 11/20</div>
+                    <div class="question-text">理事会が単独で決議できないものはどれですか？</div>
+                    <ul class="options">
+                        <li class="option" data-value="1">日常的な修繕の実施</li>
+                        <li class="option" data-value="2">管理会社への業務指示</li>
+                        <li class="option" data-value="3">管理規約の改正</li>
+                        <li class="option" data-value="4">理事会の日程調整</li>
+                    </ul>
+                    <button class="check-button">答えを確認</button>
+                    <div class="explanation">
+                        <div class="explanation-title"></div>
+                        <div class="explanation-text"></div>
+                    </div>
+                </div>
+
+                <!-- 問題12 -->
+                <div class="question" data-answer="2">
+                    <div class="question-number">問題 12/20</div>
+                    <div class="question-text">理事長が単独で実施できる可能性があるものはどれですか？</div>
+                    <ul class="options">
+                        <li class="option" data-value="1">大規模修繕工事の契約</li>
+                        <li class="option" data-value="2">緊急時の水漏れ修理</li>
+                        <li class="option" data-value="3">修繕積立金の値上げ</li>
+                        <li class="option" data-value="4">管理会社の変更</li>
+                    </ul>
+                    <button class="check-button">答えを確認</button>
+                    <div class="explanation">
+                        <div class="explanation-title"></div>
+                        <div class="explanation-text"></div>
+                    </div>
+                </div>
+
+                <!-- 問題13 -->
+                <div class="question" data-answer="4">
+                    <div class="question-number">問題 13/20</div>
+                    <div class="question-text">理事長が行ってはいけない行為はどれですか？</div>
+                    <ul class="options">
+                        <li class="option" data-value="1">理事会の招集</li>
+                        <li class="option" data-value="2">総会での報告</li>
+                        <li class="option" data-value="3">管理会社との連絡調整</li>
+                        <li class="option" data-value="4">理事会決議を経ない重要事項の独断決定</li>
+                    </ul>
+                    <button class="check-button">答えを確認</button>
+                    <div class="explanation">
+                        <div class="explanation-title"></div>
+                        <div class="explanation-text"></div>
+                    </div>
+                </div>
+
+                <!-- 問題14 -->
+                <div class="question" data-answer="1">
+                    <div class="question-number">問題 14/20</div>
+                    <div class="question-text">理事が個人責任を問われる可能性がある場合はどれですか？</div>
+                    <ul class="options">
+                        <li class="option" data-value="1">明らかに違法と知りながら不正な契約に賛成した</li>
+                        <li class="option" data-value="2">専門家の意見を踏まえて判断した</li>
+                        <li class="option" data-value="3">やむを得ない事情で理事会を欠席した</li>
+                        <li class="option" data-value="4">適切に情報を共有した</li>
+                    </ul>
+                    <button class="check-button">答えを確認</button>
+                    <div class="explanation">
+                        <div class="explanation-title"></div>
+                        <div class="explanation-text"></div>
+                    </div>
+                </div>
+
+                <!-- 問題15 -->
+                <div class="question" data-answer="3">
+                    <div class="question-number">問題 15/20</div>
+                    <div class="question-text">理事長の権限について正しい説明はどれですか？</div>
+                    <ul class="options">
+                        <li class="option" data-value="1">会社の社長のような命令権を持つ</li>
+                        <li class="option" data-value="2">全ての決定を単独で行える</li>
+                        <li class="option" data-value="3">理事会の決議に基づいて行動する</li>
+                        <li class="option" data-value="4">個人的判断で規約を変更できる</li>
+                    </ul>
+                    <button class="check-button">答えを確認</button>
+                    <div class="explanation">
+                        <div class="explanation-title"></div>
+                        <div class="explanation-text"></div>
+                    </div>
+                </div>
+
+                <!-- 第3部：実践的判断 -->
+                <div class="section-header" style="margin-top: 50px;">
+                    <h3>💡 第3部：実践的判断（5問）</h3>
+                </div>
+
+                <!-- 問題16 -->
+                <div class="question" data-answer="2">
+                    <div class="question-number">問題 16/20</div>
+                    <div class="question-text">住民からクレームを受けた際の最初の対応として最も適切なものはどれですか？</div>
+                    <ul class="options">
+                        <li class="option" data-value="1">すぐに解決策を提示する</li>
+                        <li class="option" data-value="2">冷静に話を最後まで聞く</li>
+                        <li class="option" data-value="3">管理会社に丸投げする</li>
+                        <li class="option" data-value="4">他の住民の意見を先に聞く</li>
+                    </ul>
+                    <button class="check-button">答えを確認</button>
+                    <div class="explanation">
+                        <div class="explanation-title"></div>
+                        <div class="explanation-text"></div>
+                    </div>
+                </div>
+
+                <!-- 問題17 -->
+                <div class="question" data-answer="4">
+                    <div class="question-number">問題 17/20</div>
+                    <div class="question-text">理事会として透明性を確保するために最も重要なことは何ですか？</div>
+                    <ul class="options">
+                        <li class="option" data-value="1">全ての情報を住民に公開する</li>
+                        <li class="option" data-value="2">理事会の議論内容を逐一報告する</li>
+                        <li class="option" data-value="3">住民の要求を全て受け入れる</li>
+                        <li class="option" data-value="4">議事録や会計情報を積極的に公開する</li>
+                    </ul>
+                    <button class="check-button">答えを確認</button>
+                    <div class="explanation">
+                        <div class="explanation-title"></div>
+                        <div class="explanation-text"></div>
+                    </div>
+                </div>
+
+                <!-- 問題18 -->
+                <div class="question" data-answer="1">
+                    <div class="question-number">問題 18/20</div>
+                    <div class="question-text">修繕積立金が不足する主な原因はどれですか？</div>
+                    <ul class="options">
+                        <li class="option" data-value="1">長期修繕計画の見直しを怠った</li>
+                        <li class="option" data-value="2">住民が協力的すぎた</li>
+                        <li class="option" data-value="3">修繕工事を早めに実施した</li>
+                        <li class="option" data-value="4">管理費を安く設定した</li>
+                    </ul>
+                    <button class="check-button">答えを確認</button>
+                    <div class="explanation">
+                        <div class="explanation-title"></div>
+                        <div class="explanation-text"></div>
+                    </div>
+                </div>
+
+                <!-- 問題19 -->
+                <div class="question" data-answer="3">
+                    <div class="question-number">問題 19/20</div>
+                    <div class="question-text">名誉棄損のリスクを避けるために理事会長が注意すべきことは何ですか？</div>
+                    <ul class="options">
+                        <li class="option" data-value="1">問題住民の名前を掲示板に公表する</li>
+                        <li class="option" data-value="2">トラブルの詳細を全戸にビラで配布する</li>
+                        <li class="option" data-value="3">個人を特定できないよう配慮して報告する</li>
+                        <li class="option" data-value="4">一切の情報を公開しない</li>
+                    </ul>
+                    <button class="check-button">答えを確認</button>
+                    <div class="explanation">
+                        <div class="explanation-title"></div>
+                        <div class="explanation-text"></div>
+                    </div>
+                </div>
+
+                <!-- 問題20 -->
+                <div class="question" data-answer="2">
+                    <div class="question-number">問題 20/20</div>
+                    <div class="question-text">理事長として最も大切な心構えはどれですか？</div>
+                    <ul class="options">
+                        <li class="option" data-value="1">全ての問題を一人で解決する</li>
+                        <li class="option" data-value="2">管理組合全体の利益を最優先する</li>
+                        <li class="option" data-value="3">自分の意見を必ず通す</li>
+                        <li class="option" data-value="4">住民の要求を全て拒否する</li>
+                    </ul>
+                    <button class="check-button">答えを確認</button>
+                    <div class="explanation">
+                        <div class="explanation-title"></div>
+                        <div class="explanation-text"></div>
+                    </div>
+                </div>
+
+                <div class="score-container">
+                    <h2>🎉 お疲れ様でした！</h2>
+                    <div class="score-number"></div>
+                    <p class="score-message"></p>
+                    <div class="action-buttons">
+                        <button class="review-button" onclick="showSection('learning')">📖 学習内容を復習する</button>
+                        <button class="reset-button" onclick="resetQuiz()">🔄 クイズをやり直す</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <p><strong>理事会・理事会長 完全ガイド</strong></p>
+        <p>マンション管理の知識を深めて、より良い共同生活を実現しましょう</p>
+        <p style="margin-top: 15px; font-size: 0.9em;">© 2025 マンション管理ガイド</p>
+    </footer>
+
+    <!-- スクロールトップボタン -->
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">↑</button>
+
+    <script>
+        // セクション切り替え
+        function showSection(sectionId) {
+            // すべてのセクションを非表示
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // すべてのタブの active クラスを削除
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // 選択されたセクションを表示
+            document.getElementById(sectionId).classList.add('active');
+            
+            // 対応するタブに active クラスを追加
+            event.target.classList.add('active');
+            
+            // ページトップにスクロール
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // クイズのデータ
+        const quizData = {
+            1: {
+                correct: "2",
+                explanation: "正解です！管理組合の最高意思決定機関は「集会（総会）」です。理事会は日常的な運営機関であり、重要事項は総会で決議されます。"
+            },
+            2: {
+                correct: "3",
+                explanation: "正解です！区分所有法第25条において、理事長は「管理者」として扱われ、管理組合の代表者としての権限と責任を持ちます。"
+            },
+            3: {
+                correct: "2",
+                explanation: "正解です！理事会が支える三つの柱は「安全・快適・資産価値の維持」です。利益追求ではなく、居住者全体の利益を守ることが目的です。"
+            },
+            4: {
+                correct: "1",
+                explanation: "正解です！理事会は合議制を原則とし、理事長に単独の決定権はありません。理事会全体で意思決定を行います。"
+            },
+            5: {
+                correct: "4",
+                explanation: "正解です！監事の役割は、理事会の業務と財産状況をチェックすることです。監事は理事会のメンバーではありませんが、出席して意見を述べることができます。"
+            },
+            6: {
+                correct: "2",
+                explanation: "正解です！理事会は月1回程度の頻度で開催されるのが一般的です。定期的な開催により、管理組合の運営を円滑に進めます。"
+            },
+            7: {
+                correct: "3",
+                explanation: "正解です！理事が負う義務は、善管注意義務、忠実義務、法令遵守義務の三つです。管理組合は営利団体ではないため、利益配当義務はありません。"
+            },
+            8: {
+                correct: "1",
+                explanation: "正解です！理事長は管理組合の公印（印鑑）を保管・管理します。公印は契約締結など重要な場面で使用されるため、厳重な管理が必要です。"
+            },
+            9: {
+                correct: "2",
+                explanation: "正解です！長期修繕計画は通常30年先まで見通す必要があります。外壁塗装、屋根防水、設備交換など大規模修繕の周期と費用を計画します。"
+            },
+            10: {
+                correct: "4",
+                explanation: "正解です！理事会議事録には、理事会に出席した理事の過半数以上による署名押印が必要です。これにより議事録の正当性が確保されます。"
+            },
+            11: {
+                correct: "3",
+                explanation: "正解です！管理規約の改正は理事会では決議できず、総会での承認が必須です。他にも大規模修繕工事の実施や修繕積立金の値上げなども総会決議が必要です。"
+            },
+            12: {
+                correct: "2",
+                explanation: "正解です！緊急を要する共用部分の保存行為（水漏れ修理など）については、理事長が単独で実施できる場合があります。ただし、後で理事会に報告する必要があります。"
+            },
+            13: {
+                correct: "4",
+                explanation: "正解です！理事長は理事会決議を経ずに重要事項を独断で決定してはいけません。これは権限の逸脱であり、違法または不正となります。"
+            },
+            14: {
+                correct: "1",
+                explanation: "正解です！明らかに違法と知りながら不正な契約に賛成した場合、「故意または重大な過失」により個人責任を問われる可能性があります。"
+            },
+            15: {
+                correct: "3",
+                explanation: "正解です！理事長の権限は、あくまで理事会の承認または総会の決議に基づくものです。単独の決定権はなく、合議制の原則に従います。"
+            },
+            16: {
+                correct: "2",
+                explanation: "正解です！クレーム対応の最初のステップは「冷静に話を最後まで聞く」ことです。頭ごなしに否定せず、相手の話を遮らずに聞くことが重要です。"
+            },
+            17: {
+                correct: "4",
+                explanation: "正解です！透明性確保のためには、議事録や会計情報を積極的に公開することが最も重要です。これにより住民の信頼を獲得できます。"
+            },
+            18: {
+                correct: "1",
+                explanation: "正解です！修繕積立金が不足する主な原因は、長期修繕計画の見直しを怠ることです。5〜10年ごとに計画を見直し、経済情勢の変化や建物の劣化状況に対応する必要があります。"
+            },
+            19: {
+                correct: "3",
+                explanation: "正解です！名誉棄損を避けるため、個人や特定の住民を名指しで非難する情報を公開せず、個人を特定できないように配慮して報告することが重要です。"
+            },
+            20: {
+                correct: "2",
+                explanation: "正解です！理事長として最も大切な心構えは、管理組合全体の利益を最優先することです。個人的な利益や特定の住民の利益ではなく、組合員全体の利益を考えて行動する必要があります。"
+            }
+        };
+
+        let correctCount = 0;
+        let answeredCount = 0;
+        const totalQuestions = 20;
+
+        // クイズ開始
+        function startQuiz() {
+            document.getElementById('quizIntro').style.display = 'none';
+            document.getElementById('quizContainer').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 選択肢クリック処理
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                const question = this.closest('.question');
+                const options = question.querySelectorAll('.option');
+                
+                if (question.classList.contains('answered')) {
+                    return;
+                }
+                
+                options.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                
+                question.querySelector('.check-button').disabled = false;
+            });
+        });
+
+        // 答え確認ボタン処理
+        document.querySelectorAll('.check-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const question = this.closest('.question');
+                
+                if (question.classList.contains('answered')) {
+                    return;
+                }
+                
+                const selectedOption = question.querySelector('.option.selected');
+                if (!selectedOption) {
+                    alert('選択肢を選んでください');
+                    return;
+                }
+                
+                const questionNum = Array.from(document.querySelectorAll('.question')).indexOf(question) + 1;
+                const correctAnswer = quizData[questionNum].correct;
+                const selectedValue = selectedOption.dataset.value;
+                const explanation = question.querySelector('.explanation');
+                const explanationTitle = explanation.querySelector('.explanation-title');
+                const explanationText = explanation.querySelector('.explanation-text');
+                
+                question.classList.add('answered');
+                answeredCount++;
+                
+                if (selectedValue === correctAnswer) {
+                    selectedOption.classList.add('correct');
+                    explanationTitle.textContent = '✅ 正解！';
+                    explanationText.textContent = quizData[questionNum].explanation;
+                    correctCount++;
+                } else {
+                    selectedOption.classList.add('incorrect');
+                    question.querySelector(`[data-value="${correctAnswer}"]`).classList.add('correct');
+                    explanationTitle.textContent = '❌ 不正解';
+                    explanationText.textContent = quizData[questionNum].explanation;
+                    explanation.classList.add('wrong');
+                }
+                
+                explanation.classList.add('show');
+                this.disabled = true;
+                
+                // 進捗更新
+                updateProgress();
+                
+                // 全問回答済みの場合、スコアを表示
+                if (answeredCount === totalQuestions) {
+                    setTimeout(showScore, 1000);
+                }
+            });
+        });
+
+        // 進捗更新
+        function updateProgress() {
+            document.getElementById('progressText').textContent = `${answeredCount}/${totalQuestions}`;
+            document.getElementById('correctText').textContent = correctCount;
+            const percentage = (answeredCount / totalQuestions) * 100;
+            document.getElementById('progressBar').style.width = percentage + '%';
+        }
+
+        // スコア表示
+        function showScore() {
+            const scoreContainer = document.querySelector('.score-container');
+            const scoreNumber = scoreContainer.querySelector('.score-number');
+            const scoreMessage = scoreContainer.querySelector('.score-message');
+            const percentage = Math.round((correctCount / totalQuestions) * 100);
+            
+            scoreNumber.textContent = `${correctCount} / ${totalQuestions} 問正解（${percentage}%）`;
+            
+            if (percentage >= 90) {
+                scoreMessage.textContent = '🌟 素晴らしい！理事会長としての知識は十分です。自信を持って職務に当たれます。';
+            } else if (percentage >= 70) {
+                scoreMessage.textContent = '👍 良好です！基本的な知識は身についています。実践を通じてさらに理解を深めましょう。';
+            } else if (percentage >= 50) {
+                scoreMessage.textContent = '📚 まずまずです。もう一度資料を読み直して、理解を深めることをお勧めします。';
+            } else {
+                scoreMessage.textContent = '💪 基礎から復習しましょう。理事会長の役割と責任について、じっくり学習することが大切です。';
+            }
+            
+            scoreContainer.classList.add('show');
+            scoreContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // クイズリセット
+        function resetQuiz() {
+            correctCount = 0;
+            answeredCount = 0;
+            
+            document.querySelectorAll('.question').forEach(question => {
+                question.classList.remove('answered');
+                question.querySelectorAll('.option').forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                question.querySelector('.check-button').disabled = false;
+                question.querySelector('.explanation').classList.remove('show', 'wrong');
+            });
+            
+            document.querySelector('.score-container').classList.remove('show');
+            updateProgress();
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // スクロールトップボタン
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.getElementById('scrollTop');
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('show');
+            } else {
+                scrollTop.classList.remove('show');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 目次のスムーズスクロール
+        document.querySelectorAll('.toc a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerOffset = 100;
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
